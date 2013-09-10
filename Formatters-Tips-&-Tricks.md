@@ -48,3 +48,32 @@ Do not use the **com.flopsar.instrumentation** name for your formatters packages
 
 
 ## Oracle Containers for J2EE (OC4J) 10g
+
+First, locate **ORACLE_HOME** directory and copy your formatters jar, say **flopsar-ext.jar** to the directory **ORACLE_HOME/j2ee/home/lib**. Next, edit a file **boot.xml** inside **ORACLE_HOME/j2ee/home/oc4j.jar/META-INF**. Find system-class-loader tag and add your formatter jar element:
+
+```xml
+<system-class-loader name="api" parent="jre.extension" version="1.4.0" extension-property="api.ext.dirs" default-extension-directory="lib/api-ext">
+   <code_source path="oc4j-api.jar"/>
+   <code_source path="lib/jmxri.jar" if="java.specification.version == 1.4"/>
+   <code_source path="lib/oc4j-unsupported-api.jar"/>
+   <code_source path="lib/activation.jar"/>
+   <code_source path="lib/mail.jar"/>
+   <code_source path="lib/persistence.jar" if="default.persistence.provider != toplink"/>
+   <code_source path="${oracle.home}/toplink/jlib/preview-persistence.jar" if="default.persistence.provider == toplink"/>
+   <code_source path="lib/ejb30.jar" if="oracle.cts.useCtsFlags != true"/>
+   <code_source path="lib/ejb.jar"/>
+   <code_source path="lib/javax77.jar"/>
+   <code_source path="lib/javax88.jar"/>
+   <code_source path="lib/servlet.jar"/>
+   <code_source path="lib/jms.jar"/>
+   <code_source path="lib/jta.jar"/>
+   <code_source path="lib/jacc-api.jar"/>
+   <code_source path="lib/connector.jar"/>
+   <code_source path="lib/cos.jar"/>
+   <code_source path="lib/jaas.jar"/>
+   <code_source path="lib/jaxp.jar"/>
+   <code_source path="lib/jmx_remote_api.jar"/>
+   <code_source path="lib/jax-qname-namespace.jar"/>
+  <code_source path="lib/flopsar-ext.jar"/>
+</system-class-loader>
+```

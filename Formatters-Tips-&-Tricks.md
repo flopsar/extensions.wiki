@@ -45,3 +45,6 @@ Do not use the **com.flopsar.instrumentation** name for your formatters packages
 ### Additional resources
 
 [https://docs.jboss.org/author/display/AS71/Class+Loading+in+AS7](https://docs.jboss.org/author/display/AS71/Class+Loading+in+AS7)
+
+
+## Oracle Containers for J2EE (OC4J) 10g

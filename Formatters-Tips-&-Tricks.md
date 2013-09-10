@@ -77,3 +77,7 @@ First, locate **ORACLE_HOME** directory and copy your formatters jar, say **flop
   <code_source path="lib/flopsar-ext.jar"/>
 </system-class-loader>
 ```
+
+### Additional resources
+
+[http://docs.oracle.com/cd/B31017_01/web.1013/b28952/classload.htm](http://docs.oracle.com/cd/B31017_01/web.1013/b28952/classload.htm)

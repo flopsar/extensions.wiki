@@ -10,7 +10,7 @@ JBoss AS 7 changed the class loading mechanism completely. First of all, you nee
 Next, you need to create a new module under **JBOSS_HOME/modules** directory. Create a directory **JBOSS_HOME/modules/foo/bar/main** and copy your **formatter.jar** into that directory. Now, you must create a **module.xml** file in the same directory. The contents of the file should be similar to those below:
 
 ```xml
-<module xmlns="urn:jboss:module:1.1" name="my.formatter">
+<module xmlns="urn:jboss:module:1.1" name="foo.bar">
     <properties>
         <property name="jboss.api" value="private"/>
     </properties>
@@ -34,7 +34,7 @@ Next step is to define our module as a global one. We do it by editing a file **
 ```xml
 <subsystem xmlns="urn:jboss:domain:ee:1.0">
 <global-modules>
-  <module name="my.formatter" slot="main"/>
+  <module name="foo.bar" slot="main"/>
 </global-modules>
 </subsystem>
 ```

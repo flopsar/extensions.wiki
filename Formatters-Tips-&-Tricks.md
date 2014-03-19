@@ -28,7 +28,7 @@ Next, you need to create a new module under **JBOSS_HOME/modules** directory. Cr
 </module>
 ```
 
-Remember your module name, which in this case is **my.formatter**. If your module depends on some other modules, you must declare it in the dependencies tag. In this case, we have a HTTP formatter module, which depends on HttpServlet and that is why we put **javax.servlet.api** module as a dependency. 
+Remember your module name, which in this case is **foo.bar**. If your module depends on some other modules, you must declare it in the dependencies tag. In this case, we have a HTTP formatter module, which depends on HttpServlet and that is why we put **javax.servlet.api** module as a dependency. 
 Next step is to define our module as a global one. We do it by editing a file **standalone.xml**. Open the file and find a tag **<subsystem xmlns="urn:jboss:domain:ee:1.0">**. Next, modify it:
 
 ```xml

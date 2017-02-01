@@ -9,7 +9,7 @@ for Flopsar Suite 1.6:
 ```bash
 -Djboss.modules.system.pkgs=com.flopsar.instrumentation
 ```
-for version Flopsar Suite 2.x:
+for Flopsar Suite 2.x:
 ```bash
 -Djboss.modules.system.pkgs=com.flopsar.agent
 ```

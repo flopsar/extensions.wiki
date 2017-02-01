@@ -5,8 +5,13 @@ Making Flopsar Formatters feature work can be a little bit tricky sometimes due 
 ### Standalone
 JBoss AS 7 changed the class loading mechanism completely. First of all, you need to add an extra JVM option **-Djboss.modules.system.pkgs**. i.e.
 
+for Flopsar Suite 1.6:
 ```bash
--Dflopsar.id=MY_SERVER_ID -Dflopsar.config=flopsar.xml -javaagent:flopsar-agent-VER.jar -Djboss.modules.system.pkgs=com.flopsar.instrumentation
+-Djboss.modules.system.pkgs=com.flopsar.instrumentation
+```
+for version Flopsar Suite 2.x:
+```bash
+-Djboss.modules.system.pkgs=com.flopsar.agent
 ```
 
 Next, you need to create a new module under **JBOSS_HOME/modules** directory. Create a directory **JBOSS_HOME/modules/foo/bar/main** and copy your **formatter.jar** into that directory. Now, you must create a **module.xml** file in the same directory. The contents of the file should be similar to those below:

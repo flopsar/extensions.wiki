@@ -2,17 +2,19 @@ Making Flopsar Formatters feature work can be a little bit tricky sometimes due 
 
 ## JBoss Application Server 7
 
-### Standalone
+
 JBoss AS 7 changed the class loading mechanism completely. First of all, you need to add an extra JVM option **-Djboss.modules.system.pkgs**. i.e.
 
 for Flopsar Suite 1.6:
 ```bash
 -Djboss.modules.system.pkgs=com.flopsar.instrumentation
 ```
-for Flopsar Suite 2.x:
+for Flopsar Suite <2.3:
 ```bash
 -Djboss.modules.system.pkgs=com.flopsar.agent
 ```
+
+### Standalone
 
 Next, you need to create a new module under **JBOSS_HOME/modules** directory. Create a directory **JBOSS_HOME/modules/foo/bar/main** and copy your **formatter.jar** into that directory. Now, you must create a **module.xml** file in the same directory. The contents of the file should be similar to those below:
 
@@ -47,6 +49,43 @@ Next step is to define our module as a global one. We do it by editing a file **
 ```
 
 Do not use the **com.flopsar.instrumentation** name for your formatters packages. It has to be different name from the **-Djboss.modules.system.pkgs** option value.
+
+## Domain
+
+In domain configuration you can have multiple JVM instances running. Make sure your instances will have unique `flopsar.id` values. For example, you can edit `domain/configuration/host.xml` file and set `flopsar.id` as follows:
+```xml
+<jvms>
+        <jvm name="default">
+            <heap size="64m" max-size="256m"/>
+            <jvm-options>
+              <!--
+                      Put common Flopsar JVM options here.
+              -->
+                <option value="-server"/>
+                <option value="-XX:MetaspaceSize=96m"/>
+                <option value="-XX:MaxMetaspaceSize=256m"/>
+                <option value="--add-exports=java.base/sun.nio.ch=ALL-UNNAMED"/>
+            </jvm-options>
+        </jvm>
+    </jvms>
+    <servers>
+        <server name="server-one" group="main-server-group">
+         <jvm name="default">
+            <jvm-options>
+                <option value="-Dflopsar.id=host1"/>
+            </jvm-options>
+        </jvm>           
+        </server>
+        <server name="server-two" group="main-server-group" auto-start="true">
+            <jvm name="default">
+             <jvm-options>
+                <option value="-Dflopsar.id=host2"/>
+            </jvm-options>
+            </jvm>         
+            <socket-bindings port-offset="150"/>
+        </server>      
+    </servers>
+```
 
 
 ### Additional resources

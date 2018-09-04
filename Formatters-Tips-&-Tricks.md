@@ -14,6 +14,8 @@ for Flopsar <2.3:
 -Djboss.modules.system.pkgs=com.flopsar.agent
 ```
 
+Make sure, the option above appears before `javaagent` one.
+
 ### Standalone
 
 Next, you need to create a new module under **JBOSS_HOME/modules** directory. Create a directory **JBOSS_HOME/modules/foo/bar/main** and copy your **formatter.jar** into that directory. Now, you must create a **module.xml** file in the same directory. The contents of the file should be similar to those below:
